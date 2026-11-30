@@ -1,0 +1,56 @@
+type: ItemTurret
+name: pierce-cannon
+localizedName: "Пробивная пушка"
+description: "Тяжелая турель 3x3. Стреляет свинцом сильным разбросом или титаном, пробивающим врагов насквозь."
+
+// Размеры и прочность
+size: 3
+health: 1600
+category: turret
+
+// Параметры стрельбы
+range: 240
+reload: 35
+rotateSpeed: 4
+inaccuracy: 1 // Базовый разброс (почти отсутствует)
+shootSound: bang
+
+// Боеприпасы
+ammoTypes: {
+  // Свинец: высокий разброс, без пробития
+  lead: {
+    type: BasicBulletType
+    speed: 6
+    damage: 35
+    lifetime: 40
+    width: 10
+    height: 14
+    inaccuracy: 18 // Добавляет 18 градусов разброса только для свинца
+    ammoMultiplier: 3
+  }
+  
+  // Титан: точный выстрел с бесконечным пробитием
+  titanium: {
+    type: BasicBulletType
+    speed: 9
+    damage: 65
+    lifetime: 27
+    width: 12
+    height: 18
+    pierce: true // Включает пробитие (без pierceCap оно бесконечное)
+    pierceBuilding: true // Убери эту строку, если пуля не должна пробивать стены/здания
+    frontColor: 8da1e3
+    backColor: 6e7080
+    ammoMultiplier: 2
+  }
+}
+// Стоимость постройки
+requirements: [
+  copper/180
+  lead/120
+  titanium/80
+  graphite/60
+]
+
+// Позиция в дереве технологий (после Роя / Swarmer или Града / Hail)
+research: hail
